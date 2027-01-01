@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,300&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -15,20 +15,20 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Nunito', 'Quicksand', 'sans-serif'],
-            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Figtree', 'sans-serif'],
+            display: ['Bricolage Grotesque', 'sans-serif'],
             arabic: ['Amiri', 'serif'],
           },
           colors: {
             ghibli: {
-              cream: '#FDF8EE',
-              parchment: '#F5EBD6',
-              sage: '#6E9A75',
-              sageLight: '#E3F0E5',
-              forest: '#3A5A40',
+              cream: '#FBF9F4',
+              parchment: '#F7ECFA',
+              sage: '#9A72C0',
+              sageLight: '#F3E8FC',
+              forest: '#3F3C42',
               sky: '#8ECAE6',
-              terracotta: '#D97757',
-              amber: '#E9C46A',
+              terracotta: '#E8846F',
+              amber: '#F7B6A4',
               coral: '#E07A5F',
               indigo: '#2B3A67',
               wood: '#6B4F3B',
@@ -263,10 +263,10 @@
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-stone-500 mb-2 px-1">Suasana Langit</div>
           <div class="grid grid-cols-5 gap-1">
             <button onclick="setManualTheme('auto')" class="py-1.5 rounded-xl bg-white/80 hover:bg-ghibli-parchment text-xs font-bold shadow-sm transition">Auto</button>
-            <button onclick="setManualTheme('morning')" class="py-1.5 rounded-xl bg-white/80 hover:bg-ghibli-parchment text-sm shadow-sm transition">🌅</button>
-            <button onclick="setManualTheme('afternoon')" class="py-1.5 rounded-xl bg-white/80 hover:bg-ghibli-parchment text-sm shadow-sm transition">☀️</button>
-            <button onclick="setManualTheme('evening')" class="py-1.5 rounded-xl bg-white/80 hover:bg-ghibli-parchment text-sm shadow-sm transition">🌇</button>
-            <button onclick="setManualTheme('night')" class="py-1.5 rounded-xl bg-white/80 hover:bg-ghibli-parchment text-sm shadow-sm transition">🌙</button>
+            <button onclick="setManualTheme('morning')" class="py-1.5 rounded-xl bg-white/80 hover:bg-ghibli-parchment text-sm shadow-sm transition"><i class="fa-solid fa-mug-saucer"></i></button>
+            <button onclick="setManualTheme('afternoon')" class="py-1.5 rounded-xl bg-white/80 hover:bg-ghibli-parchment text-sm shadow-sm transition"><i class="fa-solid fa-sun"></i></button>
+            <button onclick="setManualTheme('evening')" class="py-1.5 rounded-xl bg-white/80 hover:bg-ghibli-parchment text-sm shadow-sm transition"><i class="fa-solid fa-cloud-sun"></i></button>
+            <button onclick="setManualTheme('night')" class="py-1.5 rounded-xl bg-white/80 hover:bg-ghibli-parchment text-sm shadow-sm transition"><i class="fa-solid fa-moon"></i></button>
           </div>
         </div>
       </div>
@@ -285,10 +285,10 @@
         </div>
         <div class="flex items-center gap-1">
           <button onclick="openAuthModal()" class="w-7 h-7 rounded-lg bg-ghibli-sage text-white text-xs shadow-sm flex items-center justify-center"><i class="fa-solid fa-user"></i></button>
-          <button onclick="setManualTheme('morning')" class="w-7 h-7 rounded-lg bg-white/80 text-xs shadow-sm">🌅</button>
-          <button onclick="setManualTheme('afternoon')" class="w-7 h-7 rounded-lg bg-white/80 text-xs shadow-sm">☀️</button>
-          <button onclick="setManualTheme('evening')" class="w-7 h-7 rounded-lg bg-white/80 text-xs shadow-sm">🌇</button>
-          <button onclick="setManualTheme('night')" class="w-7 h-7 rounded-lg bg-white/80 text-xs shadow-sm">🌙</button>
+          <button onclick="setManualTheme('morning')" class="w-7 h-7 rounded-lg bg-white/80 text-xs shadow-sm"><i class="fa-solid fa-mug-saucer"></i></button>
+          <button onclick="setManualTheme('afternoon')" class="w-7 h-7 rounded-lg bg-white/80 text-xs shadow-sm"><i class="fa-solid fa-sun"></i></button>
+          <button onclick="setManualTheme('evening')" class="w-7 h-7 rounded-lg bg-white/80 text-xs shadow-sm"><i class="fa-solid fa-cloud-sun"></i></button>
+          <button onclick="setManualTheme('night')" class="w-7 h-7 rounded-lg bg-white/80 text-xs shadow-sm"><i class="fa-solid fa-moon"></i></button>
         </div>
       </div>
     </header>
@@ -2090,6 +2090,211 @@ prelude|Prelude in C|Bach|230|C4+C3 E4 G4 C5 E5 G4 C5 E5 C4+C3 E4 G4 C5 E5 G4 C5
     window.addEventListener('DOMContentLoaded', () => { syncMoodRatingsFromLatestJournal(); applyTheme(); renderNav(); renderView(); startClock(); fetchPrayerTimes(); });
   </script>
 
+<style>
+body,body.theme-morning,body.theme-afternoon,body.theme-evening,body.theme-night{font-family:Figtree,sans-serif;--text-primary:#3F3C42;--glass-bg:rgba(255,255,255,.8);--glass-border:#fff;--a:#F4C6F4;--b:#E9FFB4;--c:#DCCBFF;--d:#F7F5EE;background:radial-gradient(at 12% 85%,var(--a),transparent 55%),radial-gradient(at 62% 12%,var(--a),transparent 38%),radial-gradient(at 92% 60%,var(--b),transparent 45%),radial-gradient(at 35% 45%,var(--c),transparent 50%),var(--d) fixed!important}
+body.theme-afternoon{--a:#FFC2DD;--b:#FFF1A8;--c:#BFE3FF}
+body.theme-evening{--a:#FFB7A8;--b:#FFD59E;--c:#D3B4F5;--d:#FFF0EA}
+body.theme-night{--a:#5B3F78;--b:#2F5566;--c:#3B3A75;--d:#232038}
+#sky-scene>svg,#sky-scene>div[class*=cloud-anim],#particles-layer{display:none}
+.font-display{font-family:'Bricolage Grotesque',sans-serif!important;font-weight:300!important;letter-spacing:-.02em}
+body .page-header-title,body .page-header-sub{color:#3F3C42!important;text-shadow:none!important}
+body.theme-night .page-header-title,body.theme-night .page-header-sub{color:#F7F2FF!important}
+#desktop-nav i,#mobile-nav i{color:#E8846F;filter:drop-shadow(0 2px 1px #e8846f55)}
+#desktop-nav button>span:first-child{background:radial-gradient(circle at 30% 25%,#fff,#E4E5EE)!important;border-radius:50% 50% 50% 18%;box-shadow:0 4px 8px #6a5a8a30}
+#cloud3d{position:absolute;right:4%;top:70px;width:min(260px,45vw);opacity:.9}
+#floating-music-player .player{background:#ffffffee;color:#3F3C42;border-color:#E4CFF2}
+.track:hover{background:#F3E8FC}.track[aria-pressed=true]{background:#F4C6F4}
+.vinyl{display:none;width:3.6rem;height:3.6rem;border-radius:50%;background:radial-gradient(circle,#fff 0 5%,#F2A08C 6% 30%,transparent 31%),conic-gradient(#222,#666,#222,#222,#666,#222),#222;background-blend-mode:normal;box-shadow:inset 0 0 0 5px #0006,0 8px 18px #0004;animation:spin 4s linear infinite paused}
+.spinning .vinyl{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}
+.mini>.player,.mini>#music-panel{display:none!important}.mini .vinyl{display:block}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.g>div{border:solid #E8E3EC;border-width:0 1px 1px 0;min-width:0}
+.ev{display:block;width:100%;text-align:left;font-size:11px;font-weight:600;border-radius:6px;padding:1px 5px;margin-top:2px;background:#EBD9FA;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer}
+</style>
+<style>
+.s-pending{background:#FFE8A3!important;color:#5c4300}.s-progress{background:#BFE0FF!important;color:#0b3d6b}.s-finish{background:#C8F0C0!important;color:#1d5218}.s-cancel{background:#FFC9CF!important;color:#7a1522;text-decoration:line-through}
+</style>
+<style>
+#home>div,header.ghibli-card{position:relative;overflow:visible}
+#home>div::after,header.ghibli-card::after{position:absolute;top:-16px;right:18px;font-size:2.4rem;line-height:1;transform:rotate(10deg);pointer-events:none;filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff) drop-shadow(0 5px 6px #0003)}
+#home>div:nth-child(1){background:#FFF0F7!important}#home>div:nth-child(1)::after{content:"🎀"}
+#home>div:nth-child(2){background:#F3ECFF!important}#home>div:nth-child(2)::after{content:"🌸"}
+#home>div:nth-child(3){background:#F1FBE0!important}#home>div:nth-child(3)::after{content:"🌙"}
+#home>div:nth-child(4){background:#FFF6D9!important}#home>div:nth-child(4)::after{content:"🐷"}
+#home>div:nth-child(5){background:#EAF6FF!important}#home>div:nth-child(5)::after{content:"💌"}
+#home>div:nth-child(6){background:#FFF0EA!important}#home>div:nth-child(6)::after{content:"🦋"}
+header.ghibli-card::after{content:"💗";background:#fff;border-radius:50% 50% 50% 12%;padding:10px;font-size:2rem;filter:drop-shadow(0 6px 8px #0003)}
+.deco{position:absolute;animation:bob 6s ease-in-out infinite;opacity:.85}@keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.deco{animation:none}}
+</style>
+<style>
+.dinar{position:relative;margin-top:1.4rem!important;padding:1.5rem 1rem .8rem;text-align:center;border:3px solid transparent;border-radius:1.6rem;background:linear-gradient(#fffdfb,#fff6fc) padding-box,linear-gradient(120deg,#F4C6F4,#F7B6A4,#E9FFB4,#DCCBFF) border-box;box-shadow:0 8px 18px #9a72c026}
+.dinar figcaption{position:absolute;top:-1rem;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.15rem 1rem;border-radius:99px;background:linear-gradient(90deg,#F4C6F4,#DCCBFF);color:#3F3C42;font-size:1rem}
+.dinar p{font-family:Amiri,serif;font-size:1.45rem;line-height:2.3;color:#5B3F78}
+.dinar::before,.dinar::after{position:absolute;bottom:4px;font-size:1.1rem}.dinar::before{content:"🌸";left:8px}.dinar::after{content:"🌙";right:8px}
+</style>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('sky-scene').insertAdjacentHTML('beforeend','<svg id="cloud3d" viewBox="0 0 300 220"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#C9CCDD"/></linearGradient></defs><g fill="none" stroke="#fff" stroke-width="2"><path d="M40 70C90-10 130 50 190 20s120 40 80 100-90 30-140 80S10 150 40 70Z"/><path d="M55 80C95 10 135 65 190 38s100 35 66 80-85 25-128 66S30 145 55 80Z"/></g><path fill="url(#cg)" d="M60 160c-35 0-35-45-2-47 0-30 30-40 50-28 8-50 80-50 88 0 30-20 60 5 52 30 35 3 30 45-3 45Z"/></svg>');
+
+/* musik */
+const au=new Audio(); au.loop=true; let auOn=false;
+const ui=on=>{isMusicPlaying=on;$('music-play-btn').innerHTML=`<i class="fa-solid fa-${on?'pause':'play'} text-xs"></i>`;$('music-status-label').textContent=on?'Diputar...':'Mati • Klik Play';$('eq-indicator').classList.toggle('eq-playing',on);$('floating-music-player').classList.toggle('spinning',on)};
+const synth=toggleMusicPlay, vol=setMusicVolume;
+toggleMusicPlay=()=>{const p=MUSIC_PRESETS[musicPreset];
+ if(isMusicPlaying){if(auOn){au.pause();auOn=false;ui(false)}else synth();return}
+ if(!p.file)return synth();
+ if(!au.src.endsWith(p.file))au.src=p.file; au.volume=musicVolume; auOn=true; ui(true);
+ au.play().catch(e=>{if(e.name==='AbortError')return;auOn=false;ui(false);showToast('Taruh '+p.file+' satu folder dengan HTML.','error')})};
+setMusicVolume=v=>{vol(v);au.volume=v/100};
+renderTracks();
+const pl=$('floating-music-player'), mini=v=>{pl.classList.toggle('mini',v);try{localStorage.setItem('miniPlayer',v?1:'')}catch(e){}};
+pl.insertAdjacentHTML('beforeend','<button class="vinyl" aria-label="Buka pemutar musik"></button>');
+pl.querySelector('.vinyl').onclick=()=>mini(false);
+pl.querySelector('.player.rounded-full').insertAdjacentHTML('beforeend','<button aria-label="Kecilkan" id="mini-btn" class="w-8 h-8"><i class="fa-solid fa-compress text-xs"></i></button>');
+$('mini-btn').onclick=()=>mini(true);
+try{mini(!!localStorage.getItem('miniPlayer'))}catch(e){}
+
+/* planner */
+NAV_ITEMS.find(n=>n.id==='calendar').label='Planner';
+NAV_ITEMS.splice(4,0,{id:'bucket',label:'Bucket List',icon:'fa-heart',color:''});
+$('task-due').parentElement.insertAdjacentHTML('afterend','<div class="flex gap-2 text-xs font-bold"><label class="flex-1">Mulai<input type="time" id="task-time" class="w-full border rounded-xl p-2"></label><label class="flex-1">Selesai<input type="time" id="task-end" class="w-full border rounded-xl p-2"></label></div>');
+const om=openTaskModal, sv=saveTaskForm;
+openTaskModal=(id=null,d='',t='')=>{om(id,d);const k=state.tasks.find(x=>x.id===id);$('task-time').value=k?k.time||'':t;$('task-end').value=k?k.end||'':''};
+saveTaskForm=e=>{const id=$('task-id').value,time=$('task-time').value,end=$('task-end').value,ok=$('task-title').value.trim();sv(e);if(!ok)return;const k=id?state.tasks.find(x=>x.id===id):state.tasks[0];if(k){Object.assign(k,{time,end});saveState();renderView()}};
+const chip=t=>`<button class="ev s-${t.status}" onclick="event.stopPropagation();openTaskModal('${t.id}')">${t.time?t.time+' ':''}${esc(t.title)}</button>`;
+const on=d=>state.tasks.filter(t=>t.dueDate<=d&&d<=(t.endDate||t.dueDate)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const mins=s=>+s.slice(0,2)*60 + +s.slice(3);
+renderCalendarView=()=>{const c=calendarCursor,m=c.getMonth(),today=toDateStr();let body,label=c.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+ const names=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+ if(calendarView==='monthly'){const first=new Date(c.getFullYear(),m,1),start=add(first,-first.getDay());
+  body=`<div class="g text-center text-xs font-bold">${names.map(n=>`<div class="py-1">${n}</div>`).join('')}</div><div class="g">${Array.from({length:42},(_,i)=>{const d=add(start,i),s=toDateStr(d);return `<div class="min-h-[84px] p-1 cursor-pointer ${d.getMonth()!==m?'opacity-40':''}" onclick="openTaskModal(null,'${s}')"><span class="inline-block w-6 h-6 text-center leading-6 text-xs rounded-full ${s===today?'bg-ghibli-sage text-white':''}">${d.getDate()}</span>${on(s).map(chip).join('')}</div>`}).join('')}</div>`}
+ else{const n=calendarView==='weekly'?7:1,start=n===7?add(c,-c.getDay()):c,days=Array.from({length:n},(_,i)=>add(start,i));
+  if(n===1)label=formatDateIndo(toDateStr(c));
+  const cols=`grid-template-columns:44px repeat(${n},minmax(0,1fr))`;
+  body=`<div class="overflow-x-auto"><div style="min-width:${n===7?620:0}px"><div class="grid" style="${cols}"><div></div>${days.map(d=>{const s=toDateStr(d);return `<div class="text-center text-xs font-bold p-1 border-l cursor-pointer" onclick="openTaskModal(null,'${s}')"><span class="${s===today?'text-ghibli-sage':''}">${names[d.getDay()]} ${d.getDate()}</span>${on(s).filter(t=>!t.time).map(chip).join('')}</div>`}).join('')}</div>
+  <div id="tl" class="overflow-y-auto border-t" style="height:480px"><div class="grid relative" style="${cols}"><div>${Array.from({length:24},(_,h)=>`<div class="text-[10px] h-12">${String(h).padStart(2,'0')}.00</div>`).join('')}</div>${days.map(d=>{const s=toDateStr(d);return `<div class="relative border-l" style="height:1152px;background:repeating-linear-gradient(#E8E3EC 0 1px,transparent 1px 48px)" onclick="openTaskModal(null,'${s}',String(Math.min(23,Math.floor(event.offsetY/48))).padStart(2,'0')+':00')">${on(s).filter(t=>t.time).map(t=>{const a=mins(t.time),len=Math.max(30,t.end?mins(t.end)-a:60);return `<button class="ev s-${t.status}" style="position:absolute;left:1px;width:calc(100% - 2px);top:${a*.8}px;height:${len*.8}px;white-space:normal" onclick="event.stopPropagation();openTaskModal('${t.id}')">${t.time} ${esc(t.title)}</button>`}).join('')}</div>`}).join('')}</div></div></div></div>`;
+  setTimeout(()=>{const t=$('tl');if(t)t.scrollTop=288})}
+ const b=(f,t,on_)=>`<button onclick="${f}" class="px-3 py-1.5 rounded-full text-xs font-bold ${on_?'bg-ghibli-sage text-white':'bg-white'}">${t}</button>`;
+ return `<div class="space-y-4"><h2 class="page-header-title font-display text-3xl">Planner</h2><div class="ghibli-card bg-white/90 p-3 space-y-3"><div class="flex flex-wrap items-center gap-2">${b('resetCalendarToday()','Hari ini')}${b('shiftCalendarPeriod(-1)','‹')}${b('shiftCalendarPeriod(1)','›')}<b class="mr-auto">${label}</b>${[['daily','Harian'],['weekly','Mingguan'],['monthly','Bulanan']].map(([k,t])=>b(`setCalendarView('${k}')`,t,calendarView===k)).join('')}${b('openTaskModal()','+ Buat',true)}</div>${body}</div>${taskList()}</div>`};
+
+/* bucket list */
+const bl=()=>state.bucket||=[], done=()=>{saveState();renderView()};
+window.bucketAdd=e=>{e.preventDefault();const t=e.target.t.value.trim();if(t){bl().push({id:Date.now(),t,e:e.target.e.value});done()}};
+window.bucketToggle=id=>{const x=bl().find(x=>x.id===id);x.d=!x.d;done()};
+window.bucketDel=id=>{state.bucket=bl().filter(x=>x.id!==id);done()};
+const bucket=()=>`<div class="space-y-4 max-w-2xl"><h2 class="page-header-title font-display text-3xl">Bucket List</h2><div class="ghibli-card bg-white/90 p-4 space-y-2"><p class="text-xs">${bl().filter(x=>x.d).length} dari ${bl().length} tercapai</p><form onsubmit="bucketAdd(event)" class="flex gap-2"><select name="e" aria-label="Pilih emoji" class="border rounded-full px-2">${['⭐','✈️','🕋','🏠','🚗','🎓','💼','💰','📚','🏔️','🏖️','💪','🎨','❤️'].map(x=>`<option>${x}</option>`).join('')}</select><input name="t" required placeholder="Ingin melakukan apa?" class="flex-1 min-w-0 border rounded-full px-4 py-2 text-sm"><button class="px-4 rounded-full bg-ghibli-sage text-white text-sm font-bold">Tambah</button></form>${bl().map(x=>`<div class="flex items-center gap-3 py-2 border-b"><input type="checkbox" ${x.d?'checked':''} onchange="bucketToggle(${x.id})" class="w-5 h-5"><span class="flex-1 text-sm ${x.d?'line-through opacity-50':''}">${esc(x.e||'⭐')} ${esc(x.t)}</span><button onclick="bucketDel(${x.id})" aria-label="Hapus"><i class="fa-solid fa-xmark"></i></button></div>`).join('')}</div></div>`;
+
+/* jurnal & galeri (foto di IndexedDB) */
+let db,pending=[],tab='write';
+const open=()=>db||=new Promise((y,n)=>{const r=indexedDB.open('journal_photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
+const tx=async(mode,fn)=>{const d=await open();return new Promise((y,n)=>{const t=d.transaction('p',mode),r=fn(t.objectStore('p'));t.oncomplete=()=>y(r.result);t.onerror=t.onabort=()=>n(t.error)})};
+const shrink=async f=>{const i=await createImageBitmap(f),k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)};
+const prev=()=>{const p=$('prev');if(!p)return;p.innerHTML=pending.map((s,i)=>`<img src="${s}" class="ph" title="Klik untuk hapus" data-i="${i}">`).join('');p.onclick=e=>{if(e.target.dataset.i){pending.splice(+e.target.dataset.i,1);prev()}}};
+window.pickPhotos=async input=>{const files=[...input.files];if(pending.length+files.length>5)showToast('Maksimal 5 foto.','error');for(const f of files){if(pending.length>=5)break;try{pending.push(await shrink(f))}catch(e){showToast('Foto tidak bisa dibaca.','error')}}input.value='';prev()};
+const sj=saveJournalEntry,dj=deleteJournal;
+saveJournalEntry=async e=>{e.preventDefault();const n=state.journals.length,imgs=[...pending];sj(e);if(state.journals.length===n||!imgs.length)return;const j=state.journals[0];try{await tx('readwrite',s=>s.put({date:j.date,imgs},j.id));pending=[];prev()}catch(x){showToast('Foto gagal disimpan.','error')}};
+deleteJournal=id=>{dj(id);tx('readwrite',s=>s.delete(id)).catch(()=>{})};
+const gallery=async()=>{const all=await tx('readonly',s=>s.getAll()),by={};all.forEach(p=>(by[p.date]||=[]).push(...p.imgs));const g=$('gal');if(!g)return;g.innerHTML=Object.keys(by).sort().reverse().map(d=>`<h3 class="text-sm font-bold mt-3 mb-1">${formatDateIndo(d)}</h3><div class="grid grid-cols-3 sm:grid-cols-5 gap-2">${by[d].map(s=>`<img src="${s}" class="ph" alt="Foto jurnal">`).join('')}</div>`).join('')||'Belum ada foto. Tambahkan lewat tab Tulis.';g.onclick=e=>{if(e.target.tagName!=='IMG')return;const o=document.createElement('div');o.className='fixed inset-0 z-[200] bg-black/85 flex items-center justify-center p-4';o.innerHTML=`<img src="${e.target.src}" class="max-h-full max-w-full rounded-xl">`;o.onclick=()=>o.remove();document.body.append(o)}};
+window.jTab=t=>{tab=t;renderView()};
+const rv=renderView;
+renderView=()=>{const c=$('app-content');if(currentRoute==='bucket'){c.innerHTML=bucket();return}rv();if(currentRoute!=='journal')return;
+ const f=c.querySelector('form'),w=f.parentElement;
+ w.firstElementChild.insertAdjacentHTML('afterend',`<div class="flex gap-2">${[['write','Tulis'],['gal','Galeri']].map(([k,t])=>`<button onclick="jTab('${k}')" class="px-4 py-1.5 rounded-full text-xs font-bold ${tab===k?'bg-ghibli-sage text-white':'bg-white'}">${t}</button>`).join('')}</div>`);
+ if(tab==='gal'){[...w.children].slice(2).forEach(x=>x.remove());w.insertAdjacentHTML('beforeend','<div id="gal" class="ghibli-card bg-white/90 p-4 text-sm"></div>');gallery().catch(()=>$('gal').textContent='Galeri tidak bisa dibuka di browser ini.');return}
+ $('journal-story').insertAdjacentHTML('afterend','<label class="inline-block text-xs font-bold cursor-pointer"><i class="fa-solid fa-camera mr-1"></i>Tambah foto (maks. 5)<input type="file" accept="image/*" multiple class="sr-only" onchange="pickPhotos(this)"></label><div id="prev" class="grid grid-cols-5 gap-2"></div>');prev()};
+
+/* tugas digabung ke planner */
+NAV_ITEMS.splice(NAV_ITEMS.findIndex(n=>n.id==='tasks'),1);
+const ST={pending:'Pending',progress:'On Progress',finish:'Finish',cancel:'Cancel'};
+let filter='all';
+window.tFilter=f=>{filter=f;renderView()};
+function taskList(){const all=state.tasks,list=all.filter(t=>filter==='all'||t.status===filter).sort((a,b)=>(a.dueDate||'').localeCompare(b.dueDate||''));
+ return `<div class="ghibli-card bg-white/90 p-3 space-y-2"><div class="flex flex-wrap gap-2">${[['all','Semua'],...Object.entries(ST)].map(([k,v])=>`<button onclick="tFilter('${k}')" class="px-3 py-1 rounded-full text-xs font-bold s-${k} ${filter===k?'ring-2 ring-stone-700':''}" style="text-decoration:none">${v} ${k==='all'?all.length:all.filter(t=>t.status===k).length}</button>`).join('')}</div>${list.map(t=>`<div class="flex flex-wrap items-center gap-2 py-2 border-b"><button class="flex-1 min-w-0 text-left" onclick="openTaskModal('${t.id}')"><b class="text-sm">${esc(t.title)}</b><div class="text-xs opacity-70">${formatDateIndo(t.dueDate)}${t.endDate&&t.endDate!==t.dueDate?' – '+formatDateIndo(t.endDate):''}</div></button><select aria-label="Status" class="s-${t.status} rounded-full text-xs font-bold px-2 py-1" onchange="setTaskStatus('${t.id}',this.value)">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${t.status===k?'selected':''}>${v}</option>`).join('')}</select><button onclick="deleteTask('${t.id}')" aria-label="Hapus"><i class="fa-solid fa-trash text-xs"></i></button></div>`).join('')||'<p class="text-xs">Belum ada tugas. Tekan + Buat.</p>'}</div>`}
+const due=$('task-due');
+[...due.parentElement.childNodes].forEach(n=>{if(n!==due&&n.textContent.trim())n.textContent='Tanggal Mulai'});
+due.parentElement.insertAdjacentHTML('afterend','<label class="block text-xs font-bold">Tanggal Berakhir<input type="date" id="task-endd" class="w-full border rounded-xl p-2"></label>');
+const om2=openTaskModal,sv2=saveTaskForm;
+openTaskModal=(id=null,d='',t='')=>{om2(id,d,t);const k=state.tasks.find(x=>x.id===id);$('task-endd').value=k?k.endDate||k.dueDate:due.value};
+saveTaskForm=e=>{e.preventDefault();const id=$('task-id').value,end=$('task-endd').value||due.value,ok=$('task-title').value.trim();if(end<due.value){showToast('Tanggal berakhir tidak boleh sebelum tanggal mulai.','error');return}sv2(e);if(!ok)return;const k=id?state.tasks.find(x=>x.id===id):state.tasks[0];if(k){k.endDate=end;saveState();renderView()}};
+
+/* today's photo & avatar */
+const avatar=()=>{let a;try{a=localStorage.getItem('avatar')}catch(e){}if(!a)return;document.querySelectorAll('.fa-leaf, img.avatar').forEach(el=>{const box=el.parentElement;box.style.overflow='hidden';box.innerHTML=`<img class="avatar w-full h-full object-cover" alt="Avatar" src="${a}">`})};
+const showPhoto=()=>tx('readonly',s=>s.get('today-'+toDateStr())).then(r=>{const el=$('tphoto');if(el&&r)el.innerHTML=`<img src="${r.imgs[0]}" class="ph" alt="Foto hari ini">`}).catch(()=>{});
+const savePhoto=async blob=>{try{const img=await shrink(blob),date=toDateStr();await tx('readwrite',s=>s.put({date,imgs:[img]},'today-'+date));
+ const i=await createImageBitmap(blob),m=Math.min(i.width,i.height),c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,160,160);
+ try{localStorage.setItem('avatar',c.toDataURL('image/jpeg',.8))}catch(e){}avatar();showPhoto();showToast('Foto hari ini tersimpan.')}catch(e){showToast('Foto gagal disimpan.','error')}};
+window.photoFile=input=>{if(input.files[0])savePhoto(input.files[0])};
+window.openCamera=async()=>{let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})}catch(e){showToast('Kamera tidak bisa dibuka. Izinkan kamera atau pakai Pilih foto.','error');return}
+ const o=document.createElement('div');o.className='fixed inset-0 z-[200] bg-black/90 flex flex-col items-center justify-center gap-3 p-4';o.innerHTML='<video autoplay playsinline muted class="max-h-[70vh] max-w-full rounded-2xl"></video><div class="flex gap-3"><button class="px-6 py-2 rounded-full bg-white font-bold">Ambil foto</button><button class="px-6 py-2 rounded-full text-white border">Batal</button></div>';
+ document.body.append(o);const v=o.querySelector('video'),[snap,no]=o.querySelectorAll('button'),close=()=>{stream.getTracks().forEach(t=>t.stop());o.remove()};v.srcObject=stream;no.onclick=close;
+ snap.onclick=()=>{if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);close();c.toBlob(savePhoto,'image/jpeg',.9)}};
+
+/* beranda */
+const card=(route,title,html)=>`<div class="ghibli-card bg-white/90 p-4 space-y-2"><button class="font-display text-xl" onclick="navigate('${route}')">${title} ›</button>${html}</div>`;
+renderDashboard=()=>{const now=new Date(),today=toDateStr(),y=now.getFullYear(),m=now.getMonth(),off=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+ const j=state.journals.find(x=>x.date===today),mood=j&&(MOOD_OPTIONS.find(x=>x.id===j.mood)||MOOD_OPTIONS[1]);
+ const g=state.goldItems||[],w=g.reduce((a,b)=>a+Number(b.weight||0),0),buy=g.reduce((a,b)=>a+Number(b.buyPriceTotal||0),0),price=Number(state.goldAntamPrice||0),pnl=w*price-buy;
+ const cells=Array.from({length:off},()=>'<span></span>').concat(Array.from({length:n},(_,i)=>{const d=`${y}-${String(m+1).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`,t=on(d)[0];return `<span class="rounded-full py-1 ${t?'s-'+t.status:''} ${d===today?'ring-2 ring-stone-700':''}" style="text-decoration:none">${i+1}</span>`})).join('');
+ return `<div class="space-y-4">${header(now)}<div id="home" class="grid md:grid-cols-2 gap-5 pt-2">
+ ${card('calendar','📝 Daily Planner',on(today).map(todo).join('')||'<p class="text-xs">Belum ada jadwal hari ini.</p>')}
+ ${card('calendar','📅 Monthly Planner',`<div class="grid grid-cols-7 text-center text-xs gap-1">${['M','S','S','R','K','J','S'].map(x=>`<b>${x}</b>`).join('')}${cells}</div>`)}
+ ${card('sholat','🕌 Sholat & Dzikir',`<div class="grid grid-cols-5 gap-1">${PRAYERS.map(p=>`<button onclick="toggleSholatCheck('${today}','${p}')" class="rounded-lg border py-2 text-xs ${state.sholatLogs[today]?.[p]?'s-finish':''}">${p}<br><b>${state.sholatTimes[p]||'-'}</b><br>${state.sholatLogs[today]?.[p]?'✓':'○'}</button>`).join('')}</div><figure class="dinar"><figcaption class="font-display">✨ Ayat 1000 Dinar ✨</figcaption><p class="arabic-text" dir="rtl" lang="ar">وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا</p></figure>`)}
+ <div class="ghibli-card bg-white/90 p-4 space-y-3">${financeCard()}<hr>${part('gold','🪙 Brankas Emas',`<div class="text-sm space-y-1"><div>Harga hari ini: <b>${formatRupiah(price)}</b>/gram</div><div>Total simpanan: <b>${w} gram</b> (${formatRupiah(w*price)})</div><div class="font-bold ${pnl<0?'text-rose-700':'text-emerald-700'}">${pnl<0?'Rugi':'Untung'}: ${formatRupiah(Math.abs(pnl))}</div></div>`)}</div>
+ <div class="ghibli-card bg-white/90 p-4 space-y-3">${part('journal','📔 Jurnal Harian',j?`<div class="text-3xl" title="${mood.label}">${mood.emoji} <span class="text-sm">${mood.label}</span></div><p class="text-sm line-clamp-3">${esc(j.story)}</p>`:'<p class="text-xs">Belum ada catatan hari ini.</p>')}<hr>${part('journal',"📸 Today's Photo",`<div id="tphoto" class="max-w-[220px]"></div><div class="flex gap-3 items-center text-xs font-bold"><button onclick="openCamera()" class="px-4 py-2 rounded-full bg-ghibli-sage text-white"><i class="fa-solid fa-camera mr-1"></i>Buka kamera</button><label class="cursor-pointer underline">Pilih foto<input type="file" accept="image/*" capture="user" class="sr-only" onchange="photoFile(this)"></label></div>`)}</div>
+ ${card('bucket','🌠 Bucket List',`<p class="text-xs">${bl().filter(x=>x.d).length} dari ${bl().length} tercapai 🎉</p>${bl().slice().sort((a,b)=>!!a.d-!!b.d).slice(0,5).map(x=>`<label class="flex items-center gap-3 text-sm"><input type="checkbox" class="w-5 h-5" ${x.d?'checked':''} onchange="bucketToggle(${x.id})"><span class="${x.d?'line-through opacity-50':''}">${esc(x.e||'⭐')} ${esc(x.t)}</span></label>`).join('')||'<p class="text-sm">✨ Tulis impian pertamamu.</p>'}`)}
+ </div></div>`};
+const rv2=renderView;
+renderView=()=>{if(currentRoute==='tasks')currentRoute='calendar';rv2();if(currentRoute==='dashboard'){showPhoto()}avatar()};
+
+/* header: sapaan & ayat otomatis */
+QURAN_QUOTES.push(...[['لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا','Allah tidak membebani seseorang melebihi kesanggupannya.','QS. Al-Baqarah: 286'],['فَاذْكُرُونِي أَذْكُرْكُمْ','Maka ingatlah kepada-Ku, Aku pun akan ingat kepadamu.','QS. Al-Baqarah: 152'],['لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ','Jika kamu bersyukur, pasti Aku akan menambah nikmat kepadamu.','QS. Ibrahim: 7'],['وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ','Siapa bertawakal kepada Allah, Allah akan mencukupkannya.','QS. At-Talaq: 3']].map(([arab,id,ref])=>({arab,id,ref})));
+const slot=()=>toDateStr()+getGreetingInfo(new Date().getHours()).greet;
+let shown=slot();
+setInterval(()=>{if(slot()!==shown){shown=slot();applyTheme();if(currentRoute==='dashboard')renderView()}},30000);
+function header(now){const g=getGreetingInfo(now.getHours()),q=QURAN_QUOTES[Math.floor((now-now.getTimezoneOffset()*60000)/864e5)%QURAN_QUOTES.length];
+ return `<header class="ghibli-card bg-white/80 p-5 space-y-2"><h2 class="font-display text-4xl">${g.greet} ${g.emoji}</h2><p class="text-sm">${g.sub}</p><p class="arabic-text text-2xl text-right">${q.arab}</p><p class="text-sm italic">“${q.id}” (${q.ref})</p></header>`}
+
+/* anggaran 35/25/15/10/15 */
+const POS={butuh:['Kebutuhan',35],emas:['Tabungan Emas',25],darurat:['Dana Darurat',15],cicil:['Cicilan/Pinjaman',10],harian:['Uang Harian',15]};
+const posOf=t=>t.pos||(['Belanja','Tagihan','Kesehatan'].includes(t.category)?'butuh':'harian');
+const sum=a=>a.reduce((x,t)=>x+Number(t.amount||0),0);
+const budget=()=>{const today=toDateStr(),now=new Date(),days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),month=(state.transactions||[]).filter(t=>String(t.date).startsWith(today.slice(0,7))),out=month.filter(t=>t.type==='expense'),inc=sum(month.filter(t=>t.type==='income'));
+ const quota=Math.floor(inc*.15/days);return{inc,out,spent:sum(out),quota,left:quota-sum(out.filter(t=>t.date===today&&posOf(t)==='harian'))}};
+const saldo=b=>`<div class="rounded-2xl p-3 ${b.left<0?'s-cancel':'s-finish'}" style="text-decoration:none"><div class="text-xs">Sisa saldo harian hari ini</div><div class="text-3xl font-bold">${formatRupiah(b.left)}</div><div class="text-xs">Jatah ${formatRupiah(b.quota)} per hari</div></div>`;
+function financeCard(){const b=budget();return part('finance','💰 Keuangan',`${saldo(b)}<div class="flex justify-between text-sm"><span>Pemasukan<br><b class="text-emerald-700">${formatRupiah(b.inc)}</b></span><span class="text-right">Pengeluaran<br><b class="text-rose-700">${formatRupiah(b.spent)}</b></span></div><p class="text-xs">Bulan ini</p>`)}
+function analysis(){const b=budget();return `<div class="ghibli-card bg-white/90 p-4 space-y-3"><h3 class="font-display text-xl">Analisa bulan ini</h3>${saldo(b)}<p class="text-sm">Pemasukan <b>${formatRupiah(b.inc)}</b>, pengeluaran <b>${formatRupiah(b.spent)}</b>, selisih <b>${formatRupiah(b.inc-b.spent)}</b></p>${Object.entries(POS).map(([k,[name,p]])=>{const max=b.inc*p/100,used=sum(b.out.filter(t=>posOf(t)===k)),pct=max?Math.round(used/max*100):used?100:0,saving=k==='emas'||k==='darurat';return `<div class="text-xs"><div class="flex justify-between gap-2"><b>${name} ${p}%</b><span>${formatRupiah(used)} dari ${formatRupiah(max)}</span></div><div class="h-2 rounded-full bg-stone-200 overflow-hidden"><div class="h-full ${saving?'s-finish':pct>100?'bg-rose-500':'bg-ghibli-sage'}" style="width:${Math.min(100,pct)}%"></div></div><div>${saving?(used>=max&&max?'Target tercapai':'Kurang '+formatRupiah(Math.max(0,max-used))):used>max?'Lewat '+formatRupiah(used-max):'Sisa '+formatRupiah(max-used)}</div></div>`}).join('')}</div>`}
+const at=addTransaction;
+addTransaction=e=>{const pos=$('tx-pos')?.value,type=$('tx-type').value,n=state.transactions.length;at(e);if(state.transactions.length>n&&type==='expense'){state.transactions[0].pos=pos||posOf(state.transactions[0]);saveState();renderView()}};
+const rv3=renderView;
+renderView=()=>{rv3();if(currentRoute!=='finance')return;const c=$('app-content'),cat=$('tx-category');
+ if(cat)cat.insertAdjacentHTML('afterend',`<select id="tx-pos" aria-label="Pos anggaran" class="border rounded-xl p-2 text-sm"><option value="">Pos: otomatis (untuk pengeluaran)</option>${Object.entries(POS).map(([k,[n]])=>`<option value="${k}">Pos: ${n}</option>`).join('')}</select>`);
+ c.firstElementChild.insertAdjacentHTML('afterbegin',analysis())};
+
+/* geser pemutar musik & piringan */
+(()=>{const el=$('floating-music-player');let d=null,moved=false;
+ const place=(x,y)=>{x=Math.max(0,Math.min(x,innerWidth-el.offsetWidth));y=Math.max(0,Math.min(y,innerHeight-el.offsetHeight));Object.assign(el.style,{right:x+'px',bottom:y+'px'})};
+ const keep=()=>{if(el.style.right){let p;try{p=JSON.parse(localStorage.getItem('playerPos'))}catch(e){}if(p)place(...p)}};
+ el.style.touchAction='none';
+ el.addEventListener('pointerdown',e=>{moved=false;if(e.button||e.target.closest('input,a,#music-panel button,.player.rounded-full button'))return;const r=el.getBoundingClientRect();d={x:e.clientX,y:e.clientY,r:innerWidth-r.right,b:innerHeight-r.bottom}});
+ addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;place(d.r-dx,d.b-dy)});
+ const end=()=>{if(d&&moved)try{localStorage.setItem('playerPos',JSON.stringify([parseFloat(el.style.right),parseFloat(el.style.bottom)]))}catch(e){}d=null};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+ let p;try{p=JSON.parse(localStorage.getItem('playerPos'))}catch(e){}if(p)place(...p);
+ new ResizeObserver(keep).observe(el);addEventListener('resize',keep)})();
+const part=(route,title,html)=>`<section class="space-y-2"><button class="font-display text-xl" onclick="navigate('${route}')">${title} ›</button>${html}</section>`;
+
+/* daily planner: checklist */
+window.tCheck=(id,on_)=>{const t=state.tasks.find(x=>x.id===id);if(!t)return;if(on_){t.prevStatus=t.status;t.status='finish'}else t.status=t.prevStatus&&t.prevStatus!=='finish'?t.prevStatus:'pending';saveState();renderView()};
+const todo=t=>`<div class="flex items-center gap-3 py-1"><input type="checkbox" class="w-5 h-5 shrink-0" aria-label="Selesai" ${t.status==='finish'?'checked':''} ${t.status==='cancel'?'disabled':''} onchange="tCheck('${t.id}',this.checked)"><button class="flex-1 min-w-0 text-left text-sm ${['finish','cancel'].includes(t.status)?'line-through opacity-50':''}" onclick="openTaskModal('${t.id}')">${t.time?t.time+' ':''}${esc(t.title)}</button></div>`;
+
+/* stiker latar */
+$('sky-scene').insertAdjacentHTML('beforeend',['☁️,3,8,3','✨,30,4,1.6','💗,55,93,2','🌸,72,3,2.4','⭐,40,95,1.6','🌿,88,8,2.2','🫧,18,90,2.6','🌷,92,88,2.2','✨,80,60,1.4','💫,12,45,1.8'].map((x,i)=>{const[e,t,l,z]=x.split(',');return `<span class="deco" style="top:${t}%;left:${l}%;font-size:${z}rem;animation-delay:-${i*.7}s">${e}</span>`}).join(''));
+})();
+</script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
