@@ -778,6 +778,16 @@
       else c.innerHTML = renderDashboard();
     }
 
+    function stopAllGames() {
+      breathRunning = false;
+      clearTimeout(breathTimer);
+      stopBreathVoice();
+      stopFireflyGame();
+      stopFlappy();
+      stopMario();
+      stopSnake();
+    }
+
     /* FENGSHUI */
     const FENGSHUI_LIST = [
       { colors: [{ name: 'Merah Terracotta', hex: '#D97757' }, { name: 'Krem Hangat', hex: '#F5EBD6' }], food: 'Sup jagung manis hangat atau ubi panggang.', drink: 'Teh jahe madu hangat.', good: 'Menyusun rencana pekan depan & berjemur pagi.', avoid: 'Begadang terlalu larut & menunda istirahat.' },
@@ -1656,12 +1666,136 @@
         if (e.code === 'ArrowLeft') marioKeys.left = true;
         if (e.code === 'ArrowRight') marioKeys.right = true;
         if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); marioJump(); }
+      } else if (activeGameTab === 'snake') {
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+        if (e.code === 'ArrowUp' && snakeDir.y !== 1) snakeNextDir = { x: 0, y: -1 };
+        if (e.code === 'ArrowDown' && snakeDir.y !== -1) snakeNextDir = { x: 0, y: 1 };
+        if (e.code === 'ArrowLeft' && snakeDir.x !== 1) snakeNextDir = { x: -1, y: 0 };
+        if (e.code === 'ArrowRight' && snakeDir.x !== -1) snakeNextDir = { x: 1, y: 0 };
       }
     });
     window.addEventListener('keyup', (e) => {
       if (e.code === 'ArrowLeft') marioKeys.left = false;
       if (e.code === 'ArrowRight') marioKeys.right = false;
     });
+
+    // Ular Ghibli (Snake)
+    let snakeLoop = null, snakeRunning = false, snakeOver = false, snakeScore = 0, snakeBest = 0;
+    let snakeBody = [{ x: 10, y: 10 }], snakeDir = { x: 1, y: 0 }, snakeNextDir = { x: 1, y: 0 }, snakeFood = { x: 15, y: 10 };
+    const SNAKE_GRID = 20;
+    function stopSnake() { snakeRunning = false; if (snakeLoop) { clearInterval(snakeLoop); snakeLoop = null; } }
+    function spawnSnakeFood() {
+      snakeFood = { x: Math.floor(Math.random() * SNAKE_GRID), y: Math.floor(Math.random() * SNAKE_GRID) };
+    }
+    function startSnake() {
+      stopSnake();
+      snakeRunning = true; snakeOver = false; snakeScore = 0;
+      snakeBody = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+      snakeDir = { x: 1, y: 0 }; snakeNextDir = { x: 1, y: 0 };
+      spawnSnakeFood();
+      drawSnake();
+      snakeLoop = setInterval(stepSnake, 130);
+    }
+    function setSnakeDir(dx, dy) {
+      if (!snakeRunning) startSnake();
+      if (dx !== 0 && snakeDir.x === -dx) return;
+      if (dy !== 0 && snakeDir.y === -dy) return;
+      snakeNextDir = { x: dx, y: dy };
+    }
+    function stepSnake() {
+      const canvas = document.getElementById('snake-canvas');
+      if (!canvas || currentRoute !== 'games' || activeGameTab !== 'snake') { stopSnake(); return; }
+      snakeDir = { ...snakeNextDir };
+      const head = { x: snakeBody[0].x + snakeDir.x, y: snakeBody[0].y + snakeDir.y };
+      const hitWall = head.x < 0 || head.y < 0 || head.x >= SNAKE_GRID || head.y >= SNAKE_GRID;
+      const hitSelf = snakeBody.some(seg => seg.x === head.x && seg.y === head.y);
+      if (hitWall || hitSelf) { snakeRunning = false; snakeOver = true; clearInterval(snakeLoop); snakeLoop = null; drawSnake(); return; }
+      snakeBody.unshift(head);
+      if (head.x === snakeFood.x && head.y === snakeFood.y) {
+        snakeScore += 10;
+        if (snakeScore > snakeBest) snakeBest = snakeScore;
+        spawnSnakeFood();
+      } else {
+        snakeBody.pop();
+      }
+      drawSnake();
+    }
+    function drawSnake() {
+      const canvas = document.getElementById('snake-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d'), cell = canvas.width / SNAKE_GRID;
+      ctx.fillStyle = '#F3F7EC'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#D97757';
+      ctx.beginPath();
+      ctx.arc((snakeFood.x + 0.5) * cell, (snakeFood.y + 0.5) * cell, cell * 0.42, 0, Math.PI * 2);
+      ctx.fill();
+      snakeBody.forEach((seg, i) => {
+        ctx.fillStyle = i === 0 ? '#3A5A40' : '#6E9A75';
+        ctx.fillRect(seg.x * cell + 1, seg.y * cell + 1, cell - 2, cell - 2);
+      });
+      if (!snakeRunning) {
+        ctx.fillStyle = 'rgba(25,40,35,0.55)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#FFFDF8'; ctx.textAlign = 'center';
+        ctx.font = 'bold 18px Quicksand, sans-serif';
+        ctx.fillText(snakeOver ? `Game Over! Skor: ${snakeScore}` : 'Ular Ghibli (Snake)', canvas.width / 2, canvas.height / 2 - 6);
+        ctx.font = 'bold 12px Nunito, sans-serif';
+        ctx.fillText('Gunakan tombol arah / panah keyboard', canvas.width / 2, canvas.height / 2 + 16);
+        ctx.textAlign = 'left';
+      }
+    }
+
+    // 2048 Santai
+    let g2048Board = [], g2048Score = 0;
+    function init2048() {
+      g2048Board = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+      g2048Score = 0;
+      add2048Tile(); add2048Tile();
+    }
+    function add2048Tile() {
+      const empty = [];
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (g2048Board[r][c] === 0) empty.push([r, c]);
+      if (!empty.length) return;
+      const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+      g2048Board[r][c] = Math.random() < 0.85 ? 2 : 4;
+    }
+    function slideRow2048(row) {
+      const vals = row.filter(v => v !== 0);
+      for (let i = 0; i < vals.length - 1; i++) {
+        if (vals[i] === vals[i + 1]) { vals[i] *= 2; g2048Score += vals[i]; vals[i + 1] = 0; i++; }
+      }
+      const merged = vals.filter(v => v !== 0);
+      while (merged.length < 4) merged.push(0);
+      return merged;
+    }
+    function move2048(dir) {
+      const prev = JSON.stringify(g2048Board);
+      if (dir === 'left') g2048Board = g2048Board.map(slideRow2048);
+      if (dir === 'right') g2048Board = g2048Board.map(r => slideRow2048([...r].reverse()).reverse());
+      if (dir === 'up' || dir === 'down') {
+        for (let c = 0; c < 4; c++) {
+          const col = [0, 1, 2, 3].map(r => g2048Board[r][c]);
+          const nextCol = dir === 'up' ? slideRow2048(col) : slideRow2048([...col].reverse()).reverse();
+          for (let r = 0; r < 4; r++) g2048Board[r][c] = nextCol[r];
+        }
+      }
+      if (JSON.stringify(g2048Board) !== prev) add2048Tile();
+      renderView();
+    }
+    init2048();
+
+    // Tic-Tac-Toe Santai
+    let tttBoard = Array(9).fill(''), tttTurn = '🍃', tttWinner = '';
+    const TTT_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    function resetTTT() { tttBoard = Array(9).fill(''); tttTurn = '🍃'; tttWinner = ''; renderView(); }
+    function playTTT(i) {
+      if (tttBoard[i] || tttWinner) return;
+      tttBoard[i] = tttTurn;
+      const win = TTT_LINES.find(([a,b,c]) => tttBoard[a] && tttBoard[a] === tttBoard[b] && tttBoard[a] === tttBoard[c]);
+      if (win) tttWinner = `${tttBoard[win[0]]} Menang!`;
+      else if (tttBoard.every(Boolean)) tttWinner = 'Seri!';
+      else tttTurn = tttTurn === '🍃' ? '🌸' : '🍃';
+      renderView();
+    }
 
     function renderGamesView() {
       const tabs = [
@@ -1672,6 +1806,9 @@
         ['math', '➕ Hitung Cepat'],
         ['flappy', '🐦 Burung Awan'],
         ['mario', '🍄 Petualangan Bukit'],
+        ['snake', '🐍 Ular Ghibli'],
+        ['g2048', '🧩 2048 Santai'],
+        ['ttt', '⭕ Tic-Tac-Toe'],
       ];
       const method = BREATH_METHODS[selectedBreathMethod];
       const phase = method.phases[breathIdx];
@@ -1693,13 +1830,20 @@
       } else if (activeGameTab === 'mario') {
         body = `<div class="ghibli-card bg-white/95 p-5 space-y-3 text-center"><canvas id="mario-canvas" width="520" height="300" class="w-full max-w-[520px] mx-auto rounded-2xl border-2 border-ghibli-sage/40"></canvas><div class="flex flex-wrap justify-center gap-2"><button onclick="startMario()" class="px-5 py-2 rounded-xl bg-ghibli-sage text-white text-xs font-bold">Mulai / Ulangi</button><button onmousedown="marioKeys.left=true" onmouseup="marioKeys.left=false" onmouseleave="marioKeys.left=false" ontouchstart="marioKeys.left=true" ontouchend="marioKeys.left=false" class="px-4 py-2 rounded-xl bg-stone-200 text-xs font-bold">◀ Kiri</button><button onclick="marioJump()" class="px-5 py-2 rounded-xl bg-amber-400 text-amber-950 text-xs font-bold">▲ Lompat</button><button onmousedown="marioKeys.right=true" onmouseup="marioKeys.right=false" onmouseleave="marioKeys.right=false" ontouchstart="marioKeys.right=true" ontouchend="marioKeys.right=false" class="px-4 py-2 rounded-xl bg-stone-200 text-xs font-bold">Kanan ▶</button></div></div>`;
         setTimeout(() => { if (currentRoute === 'games' && activeGameTab === 'mario' && !marioRunning) loopMario(); }, 30);
+      } else if (activeGameTab === 'snake') {
+        body = `<div class="ghibli-card bg-white/95 p-5 space-y-3 text-center"><div class="flex justify-between items-center max-w-[400px] mx-auto text-xs font-extrabold text-ghibli-forest"><span>Skor: ${snakeScore} • Terbaik: ${snakeBest}</span><button onclick="startSnake()" class="px-3.5 py-1.5 rounded-xl bg-ghibli-sage text-white">Mulai / Ulangi</button></div><canvas id="snake-canvas" width="400" height="400" class="w-full max-w-[400px] mx-auto rounded-2xl border-2 border-ghibli-sage/40"></canvas><div class="flex flex-col items-center gap-1.5"><button onclick="setSnakeDir(0,-1)" class="px-4 py-1.5 rounded-xl bg-stone-200 text-xs font-bold">▲</button><div class="flex gap-2"><button onclick="setSnakeDir(-1,0)" class="px-4 py-1.5 rounded-xl bg-stone-200 text-xs font-bold">◀</button><button onclick="setSnakeDir(0,1)" class="px-4 py-1.5 rounded-xl bg-stone-200 text-xs font-bold">▼</button><button onclick="setSnakeDir(1,0)" class="px-4 py-1.5 rounded-xl bg-stone-200 text-xs font-bold">▶</button></div></div></div>`;
+        setTimeout(() => { if (currentRoute === 'games' && activeGameTab === 'snake' && !snakeRunning) drawSnake(); }, 30);
+      } else if (activeGameTab === 'g2048') {
+        body = `<div class="ghibli-card bg-white/95 p-5 space-y-4 max-w-sm mx-auto text-center"><div class="flex justify-between items-center"><span class="text-xs font-extrabold text-ghibli-forest">Skor: ${g2048Score}</span><button onclick="init2048();renderView();" class="px-3.5 py-1.5 rounded-xl bg-ghibli-sage text-white text-xs font-bold">Reset</button></div><div class="grid grid-cols-4 gap-2 p-3 rounded-2xl bg-ghibli-parchment">${g2048Board.flat().map(v=>`<div class="aspect-square rounded-xl flex items-center justify-center font-display font-bold text-xl ${v?'bg-white text-ghibli-forest shadow-sm':'bg-white/50 text-transparent'}">${v||0}</div>`).join('')}</div><div class="flex justify-center gap-2"><button onclick="move2048('left')" class="px-4 py-2 rounded-xl bg-stone-200 text-xs font-bold">◀</button><button onclick="move2048('up')" class="px-4 py-2 rounded-xl bg-stone-200 text-xs font-bold">▲</button><button onclick="move2048('down')" class="px-4 py-2 rounded-xl bg-stone-200 text-xs font-bold">▼</button><button onclick="move2048('right')" class="px-4 py-2 rounded-xl bg-stone-200 text-xs font-bold">▶</button></div></div>`;
+      } else if (activeGameTab === 'ttt') {
+        body = `<div class="ghibli-card bg-white/95 p-5 space-y-4 max-w-xs mx-auto text-center"><div class="flex justify-between items-center"><span class="text-xs font-extrabold text-ghibli-forest">${tttWinner || `Giliran: ${tttTurn}`}</span><button onclick="resetTTT()" class="px-3 py-1.5 rounded-xl bg-ghibli-sage text-white text-xs font-bold">Reset</button></div><div class="grid grid-cols-3 gap-2">${tttBoard.map((v,i)=>`<button onclick="playTTT(${i})" class="aspect-square rounded-2xl bg-ghibli-cream border-2 border-ghibli-sage/40 text-3xl flex items-center justify-center">${v}</button>`).join('')}</div></div>`;
       }
 
       return `
         <div class="space-y-5 view-enter">
           <div><h2 class="page-header-title font-display font-bold text-2xl sm:text-3xl">Mini Games &amp; Fokus</h2><p class="page-header-sub text-sm font-medium">Istirahat sejenak untuk menyegarkan pikiran.</p></div>
           <div class="flex flex-wrap gap-2">
-            ${tabs.map(([k,l])=>`<button onclick="breathRunning=false;clearTimeout(breathTimer);stopBreathVoice();stopFireflyGame();stopFlappy();stopMario();activeGameTab='${k}';renderView();" class="px-4 py-2 rounded-full text-xs font-bold ${activeGameTab===k?'bg-purple-600 text-white':'bg-white/85 text-stone-700'}">${l}</button>`).join('')}
+            ${tabs.map(([k,l])=>`<button onclick="stopAllGames();activeGameTab='${k}';renderView();" class="px-4 py-2 rounded-full text-xs font-bold ${activeGameTab===k?'bg-purple-600 text-white':'bg-white/85 text-stone-700'}">${l}</button>`).join('')}
           </div>
           ${body}
         </div>
