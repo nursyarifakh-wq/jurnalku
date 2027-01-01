@@ -1153,7 +1153,7 @@
       } else if (calendarView === 'weekly') {
         const ws = getWeekStartStr(calendarCursor);
         periodLabel = `Minggu ${formatDateIndo(ws)}`;
-        bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-7 gap-2">${Array.from({length:7},(_,i)=>{const d=new Date(ws+'T00:00:00');d.setDate(d.getDate()+i);const dStr=toDateStr(d);const ts=state.tasks.filter(t=>t.dueDate===dStr);return `<div class="rounded-2xl p-3 bg-white border border-stone-200 space-y-1.5"><div class="text-xs font-extrabold text-ghibli-forest">${DAYS_ID[i].slice(0,3)} ${d.getDate()}</div>${ts.map(t=>`<div class="text-[11px] font-bold p-1.5 rounded-lg bg-amber-100 text-amber-900">${t.title}</div>`).join('')||'<div class="text-[11px] text-stone-400 italic">Kosong</div>'}</div>`;}).join('')}</div>`;
+        bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-7 gap-2">${Array.from({length:7},(_,i)=>{const d=new Date(ws+'T00:00:00');d.setDate(d.getDate()+i);const dStr=toDateStr(d);const ts=state.tasks.filter(t=>t.dueDate===dStr);return `<div class="rounded-2xl p-3 bg-white border border-stone-200 space-y-1.5"><div class="text-xs font-extrabold text-ghibli-forest">${DAYS_ID[d.getDay()].slice(0,3)} ${d.getDate()}</div>${ts.map(t=>`<div class="text-[11px] font-bold p-1.5 rounded-lg bg-amber-100 text-amber-900">${t.title}</div>`).join('')||'<div class="text-[11px] text-stone-400 italic">Kosong</div>'}</div>`;}).join('')}</div>`;
       } else {
         const dStr = toDateStr(calendarCursor);
         periodLabel = formatDateIndo(dStr);
