@@ -2112,7 +2112,7 @@ body.theme-night .page-header-title,body.theme-night .page-header-sub{color:#F7F
 .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer}
 </style>
 <style>
-.s-pending{background:#FFE8A3!important;color:#5c4300}.s-progress{background:#BFE0FF!important;color:#0b3d6b}.s-finish{background:#C8F0C0!important;color:#1d5218}.s-cancel{background:#FFC9CF!important;color:#7a1522;text-decoration:line-through}
+.red{color:#D6243F!important}.s-pending{background:#FFE8A3!important;color:#5c4300}.s-progress{background:#BFE0FF!important;color:#0b3d6b}.s-finish{background:#C8F0C0!important;color:#1d5218}.s-cancel{background:#FFC9CF!important;color:#7a1522;text-decoration:line-through}
 </style>
 <style>
 #home>div,header.ghibli-card{position:relative;overflow:visible}
@@ -2163,6 +2163,12 @@ $('task-due').parentElement.insertAdjacentHTML('afterend','<div class="flex gap-
 const om=openTaskModal, sv=saveTaskForm;
 openTaskModal=(id=null,d='',t='')=>{om(id,d);const k=state.tasks.find(x=>x.id===id);$('task-time').value=k?k.time||'':t;$('task-end').value=k?k.end||'':''};
 saveTaskForm=e=>{const id=$('task-id').value,time=$('task-time').value,end=$('task-end').value,ok=$('task-title').value.trim();sv(e);if(!ok)return;const k=id?state.tasks.find(x=>x.id===id):state.tasks[0];if(k){Object.assign(k,{time,end});saveState();renderView()}};
+const LIBUR={'01-01':'Tahun Baru Masehi','01-05':'Isra Mikraj','02-06':'Tahun Baru Imlek','03-08':'Hari Raya Nyepi','03-10':'Idulfitri','03-11':'Idulfitri','03-26':'Wafat Yesus Kristus','03-28':'Paskah','05-01':'Hari Buruh','05-06':'Kenaikan Yesus Kristus','05-17':'Iduladha','05-20':'Hari Raya Waisak','06-01':'Hari Lahir Pancasila','06-06':'Tahun Baru Islam','08-15':'Maulid Nabi','08-17':'Proklamasi Kemerdekaan','12-25':'Natal','12-26':'Isra Mikraj'};
+const CUTI={'02-05':'Imlek','03-09':'Idulfitri','03-12':'Idulfitri','03-15':'Idulfitri','03-25':'Wafat Yesus Kristus','05-18':'Iduladha','05-19':'Waisak','12-24':'Natal'};
+const libur=s=>s.startsWith('2027-')?(LIBUR[s.slice(5)]||(CUTI[s.slice(5)]?'Cuti bersama '+CUTI[s.slice(5)]:'')):'';
+const red=s=>libur(s)||new Date(s+'T00:00').getDay()===0?'red':'';
+const tag=s=>libur(s)?`<div class="red text-[10px] font-bold leading-tight break-words">${libur(s)}</div>`:'';
+const holidayList=c=>{const p=toDateStr(c).slice(0,7),l=Array.from({length:31},(_,i)=>p+'-'+String(i+1).padStart(2,'0')).filter(libur);return `<div class="text-xs space-y-1">${l.map(d=>`<div><b class="red">${formatDateIndo(d)}</b> · ${libur(d)}</div>`).join('')}</div>`};
 const chip=t=>`<button class="ev s-${t.status}" onclick="event.stopPropagation();openTaskModal('${t.id}')">${t.time?t.time+' ':''}${esc(t.title)}</button>`;
 const on=d=>state.tasks.filter(t=>t.dueDate<=d&&d<=(t.endDate||t.dueDate)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
@@ -2170,15 +2176,15 @@ const mins=s=>+s.slice(0,2)*60 + +s.slice(3);
 renderCalendarView=()=>{const c=calendarCursor,m=c.getMonth(),today=toDateStr();let body,label=c.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
  const names=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
  if(calendarView==='monthly'){const first=new Date(c.getFullYear(),m,1),start=add(first,-first.getDay());
-  body=`<div class="g text-center text-xs font-bold">${names.map(n=>`<div class="py-1">${n}</div>`).join('')}</div><div class="g">${Array.from({length:42},(_,i)=>{const d=add(start,i),s=toDateStr(d);return `<div class="min-h-[84px] p-1 cursor-pointer ${d.getMonth()!==m?'opacity-40':''}" onclick="openTaskModal(null,'${s}')"><span class="inline-block w-6 h-6 text-center leading-6 text-xs rounded-full ${s===today?'bg-ghibli-sage text-white':''}">${d.getDate()}</span>${on(s).map(chip).join('')}</div>`}).join('')}</div>`}
+  body=`<div class="g text-center text-xs font-bold">${names.map(n=>`<div class="py-1">${n}</div>`).join('')}</div><div class="g">${Array.from({length:42},(_,i)=>{const d=add(start,i),s=toDateStr(d);return `<div class="min-h-[84px] p-1 cursor-pointer ${d.getMonth()!==m?'opacity-40':''}" onclick="openTaskModal(null,'${s}')"><span class="inline-block w-6 h-6 text-center leading-6 text-xs rounded-full ${s===today?'bg-ghibli-sage text-white':red(s)}">${d.getDate()}</span>${tag(s)}${on(s).map(chip).join('')}</div>`}).join('')}</div>`}
  else{const n=calendarView==='weekly'?7:1,start=n===7?add(c,-c.getDay()):c,days=Array.from({length:n},(_,i)=>add(start,i));
   if(n===1)label=formatDateIndo(toDateStr(c));
   const cols=`grid-template-columns:44px repeat(${n},minmax(0,1fr))`;
-  body=`<div class="overflow-x-auto"><div style="min-width:${n===7?620:0}px"><div class="grid" style="${cols}"><div></div>${days.map(d=>{const s=toDateStr(d);return `<div class="text-center text-xs font-bold p-1 border-l cursor-pointer" onclick="openTaskModal(null,'${s}')"><span class="${s===today?'text-ghibli-sage':''}">${names[d.getDay()]} ${d.getDate()}</span>${on(s).filter(t=>!t.time).map(chip).join('')}</div>`}).join('')}</div>
+  body=`<div class="overflow-x-auto"><div style="min-width:${n===7?620:0}px"><div class="grid" style="${cols}"><div></div>${days.map(d=>{const s=toDateStr(d);return `<div class="text-center text-xs font-bold p-1 border-l cursor-pointer" onclick="openTaskModal(null,'${s}')"><span class="${red(s)||(s===today?'text-ghibli-sage':'')}">${names[d.getDay()]} ${d.getDate()}</span>${tag(s)}${on(s).filter(t=>!t.time).map(chip).join('')}</div>`}).join('')}</div>
   <div id="tl" class="overflow-y-auto border-t" style="height:480px"><div class="grid relative" style="${cols}"><div>${Array.from({length:24},(_,h)=>`<div class="text-[10px] h-12">${String(h).padStart(2,'0')}.00</div>`).join('')}</div>${days.map(d=>{const s=toDateStr(d);return `<div class="relative border-l" style="height:1152px;background:repeating-linear-gradient(#E8E3EC 0 1px,transparent 1px 48px)" onclick="openTaskModal(null,'${s}',String(Math.min(23,Math.floor(event.offsetY/48))).padStart(2,'0')+':00')">${on(s).filter(t=>t.time).map(t=>{const a=mins(t.time),len=Math.max(30,t.end?mins(t.end)-a:60);return `<button class="ev s-${t.status}" style="position:absolute;left:1px;width:calc(100% - 2px);top:${a*.8}px;height:${len*.8}px;white-space:normal" onclick="event.stopPropagation();openTaskModal('${t.id}')">${t.time} ${esc(t.title)}</button>`}).join('')}</div>`}).join('')}</div></div></div></div>`;
   setTimeout(()=>{const t=$('tl');if(t)t.scrollTop=288})}
  const b=(f,t,on_)=>`<button onclick="${f}" class="px-3 py-1.5 rounded-full text-xs font-bold ${on_?'bg-ghibli-sage text-white':'bg-white'}">${t}</button>`;
- return `<div class="space-y-4"><h2 class="page-header-title font-display text-3xl">Planner</h2><div class="ghibli-card bg-white/90 p-3 space-y-3"><div class="flex flex-wrap items-center gap-2">${b('resetCalendarToday()','Hari ini')}${b('shiftCalendarPeriod(-1)','‹')}${b('shiftCalendarPeriod(1)','›')}<b class="mr-auto">${label}</b>${[['daily','Harian'],['weekly','Mingguan'],['monthly','Bulanan']].map(([k,t])=>b(`setCalendarView('${k}')`,t,calendarView===k)).join('')}${b('openTaskModal()','+ Buat',true)}</div>${body}</div>${taskList()}</div>`};
+ return `<div class="space-y-4"><h2 class="page-header-title font-display text-3xl">Planner</h2><div class="ghibli-card bg-white/90 p-3 space-y-3"><div class="flex flex-wrap items-center gap-2">${b('resetCalendarToday()','Hari ini')}${b('shiftCalendarPeriod(-1)','‹')}${b('shiftCalendarPeriod(1)','›')}<b class="mr-auto">${label}</b>${[['daily','Harian'],['weekly','Mingguan'],['monthly','Bulanan']].map(([k,t])=>b(`setCalendarView('${k}')`,t,calendarView===k)).join('')}${b('openTaskModal()','+ Buat',true)}</div>${body}${holidayList(c)}</div>${taskList()}</div>`};
 
 /* bucket list */
 const bl=()=>state.bucket||=[], done=()=>{saveState();renderView()};
@@ -2237,7 +2243,7 @@ const card=(route,title,html)=>`<div class="ghibli-card bg-white/90 p-4 space-y-
 renderDashboard=()=>{const now=new Date(),today=toDateStr(),y=now.getFullYear(),m=now.getMonth(),off=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
  const j=state.journals.find(x=>x.date===today),mood=j&&(MOOD_OPTIONS.find(x=>x.id===j.mood)||MOOD_OPTIONS[1]);
  const g=state.goldItems||[],w=g.reduce((a,b)=>a+Number(b.weight||0),0),buy=g.reduce((a,b)=>a+Number(b.buyPriceTotal||0),0),price=Number(state.goldAntamPrice||0),pnl=w*price-buy;
- const cells=Array.from({length:off},()=>'<span></span>').concat(Array.from({length:n},(_,i)=>{const d=`${y}-${String(m+1).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`,t=on(d)[0];return `<span class="rounded-full py-1 ${t?'s-'+t.status:''} ${d===today?'ring-2 ring-stone-700':''}" style="text-decoration:none">${i+1}</span>`})).join('');
+ const cells=Array.from({length:off},()=>'<span></span>').concat(Array.from({length:n},(_,i)=>{const d=`${y}-${String(m+1).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`,t=on(d)[0];return `<span title="${libur(d)}" class="rounded-full py-1 ${t?'s-'+t.status:red(d)} ${d===today?'ring-2 ring-stone-700':''}" style="text-decoration:none">${i+1}</span>`})).join('');
  return `<div class="space-y-4">${header(now)}<div id="home" class="grid md:grid-cols-2 gap-5 pt-2">
  ${card('calendar','📝 Daily Planner',on(today).map(todo).join('')||'<p class="text-xs">Belum ada jadwal hari ini.</p>')}
  ${card('calendar','📅 Monthly Planner',`<div class="grid grid-cols-7 text-center text-xs gap-1">${['M','S','S','R','K','J','S'].map(x=>`<b>${x}</b>`).join('')}${cells}</div>`)}
